@@ -1,0 +1,276 @@
+# Nessie Dev Guide
+
+This guide to creating Nessie components is work in progress, feel free to contribute.
+
+## Before you begin...
+
+### What is a Nessie component?
+
+- Nessie components are React components. They are:
+  - Purely presentational
+  - (Almost) always stateless
+- They use modular/namespaced CSS
+
+### What is a nessie component _not_?
+
+- Nessie components by themselves are not interactive
+
+### `nessie != lochness`
+
+Nessie is a library of components, while lochness is a webapp for viewing those components.
+
+## Dev scripts
+
+- `yarn start`: Run lochness in dev mode.
+- `yarn test`: Run tests.
+- `yarn tdd`: Initialize test driven development.
+- `yarn build`: Generate up-to-date dist components and CSS for use.
+
+## Visual Tests
+
+Post install, `yarn test:v:build` should be run to generate the test site.
+
+You can then `yarn test:v` to run visual tests or `yarn test:v -- -f <component>` to test a particular component.
+
+`yarn test:ref` generates new reference screenshots.
+
+Chrome Canary is required to run visual tests.
+
+On macOS, sometimes visual tests start failing to due Canary instances hanging around. Check for any running instances in the macOS Activity Monitor and close them, then everything should go fine.
+
+##  Component source file structure
+
+Each component lives inside a folder with that component’s name in PascalCase inside `/src`. Each component should have the following files:
+
+- [ ] `ComponentName/index.jsx` which renders the full component (note `ComponentName` initial capital)
+- [ ] `ComponentName/componentName.css` which contains the CSS for the component (note `componentName` initial lowercase)
+- [ ] `ComponentName/README.md` with component description in Markdown format
+- [ ] `ComponentName/tests.jsx` with component tests (we use [Enzyme](https://github.com/airbnb/enzyme); note `.jsx` file extension)
+- [ ] `ComponentName/driver.js` with component [test drivers](https://github.com/sociomantic/nessie/issues/966) (note `.js` extension)
+
+Be sure to add your component to `src/index.js` when it’s ready to be exported in the Nessie dist bundle.
+
+## Component structure
+
+Every component should:
+- [ ] have a `propTypes` object with __all props defined__ (_including_ our “standard” props: `children`, `className` and `cssMap`)
+- [ ] have a `defaultProps` object with all essential default prop values defined<sup>*</sup>
+- [ ] import the `hoc/Css.jsx` wrapper component and return the component wrapped in `<Css>...</Css>`
+- [ ] have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
+- [ ] pass the `className` prop to the outermost `<div>` (or other element) of the component
+
+<sup>*</sup>Non-essential “example” props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by lochness for demo purposes.
+
+
+
+### `ComponentName/index.jsx` file template
+
+```
+import React, { Component } from 'react';
+import PropTypes            from 'prop-types';
+
+import Css from '../hoc/Css';
+
+import cssMap from './componentName.css'
+
+export default class ComponentName extends Component
+{
+   static propTypes =
+   {
+        /**
+         *  Prop 1 description...
+         */
+        prop1 : PropTypes.prop1Type,
+        /**
+         *  Prop 2 description...
+         */
+        prop2 : PropTypes.prop2Type,
+        ...
+   };
+
+   static defaultProps =
+   {
+        prop1 : ...,
+        prop2 : ...,
+        ...,
+        cssMap
+   };
+
+   render()
+   {
+        const {
+            children,
+            className,
+            cssMap, 
+            prop1, 
+            prop2,
+            ...
+        } = this.props;
+
+        return (
+            <Css
+                cssMap   = { cssMap }
+                cssProps = { {
+                    class1 : condition1,
+                    class2 : condition2,
+                    ...
+                } }>
+                <div className = { className }>
+                    ... component markup here ...
+                </div>
+            </Css>
+        );
+    }
+}
+```
+
+### The `<Css>` injector wrapper
+
+(Almost) all Nessie components use the Css wrapper component to inject the `className` prop into their root element.
+
+The Css component is sort of like a higher-order component but not quite (more like a higher-order _element_ actually). We call this type of component an _injector component_.
+
+It will always look for a `.default` class defined in `'./componentName.css'` and apply this as the base CSS string.
+
+The `className` of the outermost `<div>` (or other element) of the component __must__ be set as the `className` prop of the component:
+
+```
+<Css cssMap = { cssMap }>
+    <div className = { className }>
+        ... component markup here ...
+    </div>
+</Css>
+```
+
+#### `CssProps`object
+
+Additional CSS classes for the component can be toggled using the `cssProps` prop. `cssProps` is an object that can contain entries of the format `className: (boolean)` or `className: (string)`.
+
+##### Examples
+
+- If no `cssProps` entries are defined, the outermost `<div>` of the component will get `class="default"`.
+
+- Adding `disabled: isDisabled` to the `CssProps` object, the outermost `<div>` gets `class="default  disabled"` whenever `isDisabled` is `true`.
+
+- Adding `align: textAlign` to the `CssProps` object, the outermost `<div>` gets `class="default  align__left"` where `textAlign` is `'left'`.
+
+- If we set the `className` prop on our component then that value gets added to the end of the CSS string. For example, given the above examples and a `className` prop of `'myExtraClassName'` we get: `class="default  disabled  align__left  myExtraClassName"`.
+
+### Applying CSS classes to elements
+
+To apply a class `.myClassName` from `'./componentName.css'` to an element _inside_ your component (i.e. not the root element) use `className = { cssMap.myClassName }`:
+
+```
+<Css cssMap = { cssMap }>
+    <div className = { className }>
+        <div className = { cssMap.myClassName }>...</div>
+        <div className = { cssMap.anotherClass }>...</div>
+    </div>
+</Css>
+```
+
+## Component styling 
+
+Where possible all styling should be achieved via CSS (eg: `:hover` styles), rather than JS.
+
+The CSS file should (almost) _always_:
+- [ ] import `proto/base.css` to set our common CSS properties
+- [ ] contain a `.default` class
+
+It will _often_:
+- import `proto/definitions/_colors.css` or `proto/definitions/_fonts.css`, where necessary
+- contain the classes `.disabled`, `.error`, `.fakeHovered`
+
+### `ComponentName/componentName.css` file template
+
+```
+@import "../proto/base.css";
+...
+
+.default
+{
+    ... default CSS rules for root element ...
+
+    .myClassName
+    {
+        ... default CSS rules for a child element ...
+    }
+
+    .anotherClass
+    {
+       ... default CSS rules for another child element ...
+    }
+
+    ...
+}
+
+.disabled
+{
+    ... rules for root element when component isDisabled ...
+
+    .myClassName
+    {
+        ... rules for a child element when component isDisabled ...
+    }
+
+    ...
+}
+
+.error
+{
+    ... rules for root element when component hasError ...
+
+    .anotherClass
+    {
+       ... rules for a child element when component hasError ...
+    }
+
+    ...
+}
+
+... more CSS blocks corresponding to cssProps classes ...
+
+```
+
+## Lochness
+
+### Displaying your component in lochness
+
+If you want your component to show up in lochness, all you need to do is make sure it’s listed in `src/index.js` (please keep the file in alphabetical order):
+
+```
+...
+export ComponentName          from './ComponentName';
+...
+```
+
+If you want to add some example/demo props, you can put them in `src/defaults.json`. These will be used by lochness for demo purposes.
+
+```
+...
+"ComponentName" :
+{
+    "prop1" : "Example data!",
+    "prop2" : ...,
+    ...
+},
+...
+```
+
+(Please keep this file in alphabetical order too!)
+
+### Hiding your component in lochness
+
+If you want your component to be exported by `src/index.js` but you __don’t__ want it to show up in lochness. Add the following to `src/defaults.json`:
+
+```
+...
+"ComponentName" :
+{
+    ...,
+    "lochness" : { "isBeta" : true }
+},
+...
+```
+
+
