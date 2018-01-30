@@ -15,7 +15,7 @@ This guide to creating Nessie components is work in progress, feel free to contr
 
 - Nessie components by themselves are not interactive
 
-### `nessie != lochness`
+### `nessie-ui != loch-ness`
 
 Nessie is a library of components, while lochness is a webapp for viewing those components.
 
@@ -124,15 +124,15 @@ export default class ComponentName extends Component
 }
 ```
 
-### The `<Css>` injector wrapper
+### ~The `<Css>` injector wrapper~ (Deprecated – use `buildClassName` helper function instead)
 
-(Almost) all Nessie components use the Css wrapper component to inject the `className` prop into their root element.
+~(Almost) all Nessie components use the Css wrapper component to inject the `className` prop into their root element.~
 
-The Css component is sort of like a higher-order component but not quite (more like a higher-order _element_ actually). We call this type of component an _injector component_.
+~The Css component is sort of like a higher-order component but not quite (more like a higher-order _element_ actually). We call this type of component an _injector component_.~
 
-It will always look for a `.default` class defined in `'./componentName.css'` and apply this as the base CSS string.
+~It will always look for a `.default` class defined in `'./componentName.css'` and apply this as the base CSS string.~
 
-The `className` of the outermost `<div>` (or other element) of the component __must__ be set as the `className` prop of the component:
+~The `className` of the outermost `<div>` (or other element) of the component __must__ be set as the `className` prop of the component:~
 
 ```
 <Css cssMap = { cssMap }>
@@ -142,19 +142,19 @@ The `className` of the outermost `<div>` (or other element) of the component __m
 </Css>
 ```
 
-#### `CssProps`object
+#### ~`CssProps`object~
 
-Additional CSS classes for the component can be toggled using the `cssProps` prop. `cssProps` is an object that can contain entries of the format `className: (boolean)` or `className: (string)`.
+~Additional CSS classes for the component can be toggled using the `cssProps` prop. `cssProps` is an object that can contain entries of the format `className: (boolean)` or `className: (string)`.~
 
-##### Examples
+##### ~Examples~
 
-- If no `cssProps` entries are defined, the outermost `<div>` of the component will get `class="default"`.
+- ~If no `cssProps` entries are defined, the outermost `<div>` of the component will get `class="default"`.~
 
-- Adding `disabled: isDisabled` to the `CssProps` object, the outermost `<div>` gets `class="default  disabled"` whenever `isDisabled` is `true`.
+- ~Adding `disabled: isDisabled` to the `CssProps` object, the outermost `<div>` gets `class="default  disabled"` whenever `isDisabled` is `true`.~
 
-- Adding `align: textAlign` to the `CssProps` object, the outermost `<div>` gets `class="default  align__left"` where `textAlign` is `'left'`.
+- ~Adding `align: textAlign` to the `CssProps` object, the outermost `<div>` gets `class="default  align__left"` where `textAlign` is `'left'`.~
 
-- If we set the `className` prop on our component then that value gets added to the end of the CSS string. For example, given the above examples and a `className` prop of `'myExtraClassName'` we get: `class="default  disabled  align__left  myExtraClassName"`.
+- ~If we set the `className` prop on our component then that value gets added to the end of the CSS string. For example, given the above examples and a `className` prop of `'myExtraClassName'` we get: `class="default  disabled  align__left  myExtraClassName"`.~
 
 ### Applying CSS classes to elements
 
@@ -232,9 +232,9 @@ It will _often_:
 
 ```
 
-## Lochness
+## LochNess
 
-### Displaying your component in lochness
+### Displaying your component in LochNess
 
 If you want your component to show up in lochness, all you need to do is make sure it’s listed in `src/index.js` (please keep the file in alphabetical order):
 
@@ -244,7 +244,7 @@ export ComponentName          from './ComponentName';
 ...
 ```
 
-If you want to add some example/demo props, you can put them in `src/defaults.json`. These will be used by lochness for demo purposes.
+If you want to add some example/demo props, you can put them in `src/defaults.json`. These will be used by LochNess for demo purposes.
 
 ```
 ...
@@ -259,9 +259,23 @@ If you want to add some example/demo props, you can put them in `src/defaults.js
 
 (Please keep this file in alphabetical order too!)
 
-### Hiding your component in lochness
+### LochNess flags
 
-If you want your component to be exported by `src/index.js` but you __don’t__ want it to show up in lochness. Add the following to `src/defaults.json`:
+LochNess-specific flags are added for a given component using a `lochness` object prop:
+
+```
+...
+"ComponentName" :
+{
+    ...,
+    "lochness" : { ...LochNess flags... }
+},
+...
+```
+
+#### Marking components as _beta_
+
+To be flag a given component as _beta_:
 
 ```
 ...
@@ -273,4 +287,18 @@ If you want your component to be exported by `src/index.js` but you __don’t__ 
 ...
 ```
 
+#### Disabling HTML code export
 
+To disable the HTML code export for a given component:
+
+```
+...
+"ComponentName" :
+{
+    ...,
+    "lochness" : { "disableCode" : true }
+},
+...
+```
+
+This is useful for components that are wrappers for external libraries (e.g. Flounder, CodeMirror, ...)
