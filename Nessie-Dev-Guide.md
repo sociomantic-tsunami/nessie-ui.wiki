@@ -17,11 +17,11 @@ This guide to creating Nessie components is work in progress, feel free to contr
 
 ### `nessie-ui != loch-ness`
 
-Nessie is a library of components, while lochness is a webapp for viewing those components.
+`nessie-ui` is a library of components, while `loch-ness` is a webapp for viewing those components.
 
 ## Dev scripts
 
-- `yarn start`: Run lochness in dev mode.
+- `yarn start`: Run LochNess in dev mode.
 - `yarn test`: Run tests.
 - `yarn tdd`: Initialize test driven development.
 - `yarn build`: Generate up-to-date dist components and CSS for use.
@@ -59,7 +59,7 @@ Every component should:
 - [ ] have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
 - [ ] pass the `className` prop to the outermost `<div>` (or other element) of the component
 
-<sup>*</sup>Non-essential “example” props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by lochness for demo purposes.
+<sup>*</sup>Non-essential “example” props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
 
 
 
@@ -236,7 +236,7 @@ It will _often_:
 
 ### Displaying your component in LochNess
 
-If you want your component to show up in lochness, all you need to do is make sure it’s listed in `src/index.js` (please keep the file in alphabetical order):
+If you want your component to show up in LochNess, all you need to do is make sure it’s listed in `src/index.js` (please keep the file in alphabetical order):
 
 ```
 ...
