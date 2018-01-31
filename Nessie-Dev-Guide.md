@@ -232,6 +232,75 @@ It will _often_:
 
 ```
 
+## Component tests
+
+Each component should implement unit tests in `src/ComponentName/tests.jsx`.
+
+### General guidelines
+
+We use Enzyme to implement our component tests.
+
+#### Always:
+- use `describe()` to group tests
+- use Enzyme ShallowWrapper (`shallow()`) 
+- wherever possible `find()` nodes by matching components (`find( Component )` or `find( { prop: 'value' } )`) 
+- if it’s necessary to find a node by CSS class, use the class returned by cssMap: `` find( `.${cssMap.whatever}` ) ``
+
+#### Never:
+
+- use Enzyme ReactWrapper (`mount()`)
+- use `dive()`
+- find nodes using hard-coded CSS class strings
+
+
+### ShallowWrapper Gotchas (and solutions)
+
+#### No `refs`
+
+This is a good thing. Any refs required for testing purposes should be mocked:
+
+```
+const wrapper = shallow(  <TextInputWithIcon /> );
+const instance = wrapper.instance();
+
+instance.refs.input = <input id="mockedInput"/>;
+...
+```
+
+We can also test that refs are correctly set even though they are not available on the ShallowWrapper:
+
+Let’s say we have in our component’s render method:
+```
+<input ref = { ref => this.input = ref } />
+```
+
+we can test that the ref gets stored under the correct key (here, `this.input`) by manually calling the ref callback function:
+```
+const instance  = wrapper.instance;
+const inputEl   = wrapper.find( input ).node;
+
+inputEl.ref( inputEl );
+
+expect( instance.input ).to.equal( inputEl );
+```
+
+#### Props that are JSX nodes not included in wrapper
+
+If you need to `find()` a thing contained inside a prop that is a JSX node, just call `shallow()` on the prop:
+
+```
+const wrapper = shallow( 
+    <Module customHeader={ <Row><Column><Button>Click me</Button></Column></Row> } />
+);
+const instance = wrapper.instance();
+
+const headerWrapper = shallow( instance.props.customHeader );
+
+headerWrapper.find( Button ).simulate( 'click' );
+...
+```
+
+
 ## LochNess
 
 ### Displaying your component in LochNess
