@@ -46,7 +46,7 @@ Each component lives inside a folder with that component’s name in PascalCase 
 - [ ] `ComponentName/componentName.css` which contains the CSS for the component (note `componentName` initial lowercase)
 - [ ] `ComponentName/README.md` with component description in Markdown format
 - [ ] `ComponentName/tests.jsx` with component tests (we use [Enzyme](https://github.com/airbnb/enzyme); note `.jsx` file extension)
-- [ ] `ComponentName/driver.js` with component [test drivers](https://github.com/sociomantic/nessie/issues/966) (note `.js` extension)
+- [ ] `ComponentName/driver.js` with component [test drivers](https://github.com/sociomantic-tsunami/nessie/blob/master/src/Testing/ComponentDriver/README.md) (note `.js` extension)
 
 Be sure to add your component to `src/index.js` when it’s ready to be exported in the Nessie dist bundle.
 
