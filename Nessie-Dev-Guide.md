@@ -58,7 +58,7 @@ Every component should:
 - [ ] use the `buildClassName` helper function to set the `className` of the outermost `<div>` (or other element) of the component
 - [ ] have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
 
-<sup>*</sup>“Example” props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
+<sup>*</sup>Example props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
 
 
 
