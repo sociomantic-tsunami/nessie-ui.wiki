@@ -66,62 +66,64 @@ Every component should:
 ### `ComponentName/index.jsx` file template
 
 ```
-import React, { Component } from 'react';
-import PropTypes            from 'prop-types';
+import React               from 'react';
+import PropTypes           from 'prop-types';
 
-import Css from '../hoc/Css';
+import { buildClassName }  from '../utils';
+import styles              from './componentName.css';
 
-import cssMap from './componentName.css'
-
-export default class ComponentName extends Component
+const ComponentName = ( {
+    className,
+    cssMap,
+    prop1,
+    prop2,
+    ...
+} ) =>
 {
-   static propTypes =
-   {
-        /**
-         *  Prop 1 description...
-         */
-        prop1 : PropTypes.prop1Type,
-        /**
-         *  Prop 2 description...
-         */
-        prop2 : PropTypes.prop2Type,
-        ...
-   };
+    ...
 
-   static defaultProps =
-   {
-        prop1 : ...,
-        prop2 : ...,
-        ...,
-        cssMap
-   };
+    return (
+        <div
+            className = { buildClassName( className, cssMap, {
+                class1 : prop1,
+                class2 : prop2,
+                ...
+            } ) }>
+            ... component markup here ...
+        </div>
+    );
+};
 
-   render()
-   {
-        const {
-            children,
-            className,
-            cssMap, 
-            prop1, 
-            prop2,
-            ...
-        } = this.props;
+ComponentName.propTypes =
+{
+    /**
+     *  CSS class name
+     */
+    className : PropTypes.string,
+    /**
+     *  CSS class map
+     */
+    cssMap    : PropTypes.objectOf( PropTypes.string ),
+    /**
+     *  Prop 1 description...
+     */
+    prop1     : PropTypes.prop1Type,
+    /**
+     *  Prop 2 description...
+     */
+    prop2     : PropTypes.prop2Type,
+    ...
+};
 
-        return (
-            <Css
-                cssMap   = { cssMap }
-                cssProps = { {
-                    class1 : condition1,
-                    class2 : condition2,
-                    ...
-                } }>
-                <div className = { className }>
-                    ... component markup here ...
-                </div>
-            </Css>
-        );
-    }
-}
+ComponentName.defaultProps =
+{
+    className : undefined,
+    cssMap    : styles,
+    prop1     : ...,
+    prop2     : ...,
+};
+
+export default ComponentName;
 ```
 
 ### ~The `<Css>` injector wrapper~ (Deprecated – use `buildClassName` helper function instead)
@@ -141,32 +143,35 @@ export default class ComponentName extends Component
     </div>
 </Css>
 ```
+### `buildClassName` helper function
 
-#### ~`CssProps`object~
+```
+buildClassName( className, cssMap, cssProps )
+```
 
-~Additional CSS classes for the component can be toggled using the `cssProps` prop. `cssProps` is an object that can contain entries of the format `className: (boolean)` or `className: (string)`.~
+#### `cssProps` object
 
-##### ~Examples~
+Additional CSS classes for the component can be toggled using third argument of `buildClassName`: the `cssProps` object. The object that can contain entries of the format `className: (boolean)` or `className: (string)`.
 
-- ~If no `cssProps` entries are defined, the outermost `<div>` of the component will get `class="default"`.~
+##### Examples
 
-- ~Adding `disabled: isDisabled` to the `CssProps` object, the outermost `<div>` gets `class="default  disabled"` whenever `isDisabled` is `true`.~
+- If no `cssProps` entries are defined, the outermost `<div>` of the component will get `class="default"`.
 
-- ~Adding `align: textAlign` to the `CssProps` object, the outermost `<div>` gets `class="default  align__left"` where `textAlign` is `'left'`.~
+- Adding `disabled: isDisabled` to the `CssProps` object, the outermost `<div>` gets `class="default  disabled"` whenever `isDisabled` is `true`.
 
-- ~If we set the `className` prop on our component then that value gets added to the end of the CSS string. For example, given the above examples and a `className` prop of `'myExtraClassName'` we get: `class="default  disabled  align__left  myExtraClassName"`.~
+- Adding `align: textAlign` to the `CssProps` object, the outermost `<div>` gets `class="default  align__left"` where `textAlign` is `'left'`.
+
+- If we set the `className` prop on our component then that value gets added to the end of the CSS string. For example, given the above examples and a `className` prop of `'myExtraClassName'` we get: `class="default  disabled  align__left  myExtraClassName"`.
 
 ### Applying CSS classes to elements
 
 To apply a class `.myClassName` from `'./componentName.css'` to an element _inside_ your component (i.e. not the root element) use `className = { cssMap.myClassName }`:
 
 ```
-<Css cssMap = { cssMap }>
-    <div className = { className }>
-        <div className = { cssMap.myClassName }>...</div>
-        <div className = { cssMap.anotherClass }>...</div>
-    </div>
-</Css>
+<div className = { buildClassName( className, cssMap ) }>
+    <div className = { cssMap.myClassName }>...</div>
+    <div className = { cssMap.anotherClass }>...</div>
+</div>
 ```
 
 ## Component styling 
