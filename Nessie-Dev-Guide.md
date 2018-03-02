@@ -54,7 +54,7 @@ Be sure to add your component to `src/index.js` when it’s ready to be exported
 
 Every component should:
 - [ ] have a `propTypes` object with __all props defined__ (_including_ our “standard” props: `children`, `className`, `cssMap`, etc.)
-- [ ] have a `defaultProps` object with all essential default prop values defined<sup>*</sup>
+- [ ] have a `defaultProps` object with default values defined for _all_ props<sup>*</sup>.
 - [ ] use the `buildClassName` helper function to set the `className` of the outermost `<div>` (or other element) of the component
 - [ ] have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
 
