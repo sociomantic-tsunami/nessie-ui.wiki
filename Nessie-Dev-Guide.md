@@ -53,13 +53,12 @@ Be sure to add your component to `src/index.js` when it’s ready to be exported
 ## Component structure
 
 Every component should:
-- [ ] have a `propTypes` object with __all props defined__ (_including_ our “standard” props: `children`, `className` and `cssMap`)
+- [ ] have a `propTypes` object with __all props defined__ (_including_ our “standard” props: `children`, `className`, `cssMap`, etc.)
 - [ ] have a `defaultProps` object with all essential default prop values defined<sup>*</sup>
-- [ ] import the `hoc/Css.jsx` wrapper component and return the component wrapped in `<Css>...</Css>`
+- [ ] use the `buildClassName` helper function to set the `className` of the outermost `<div>` (or other element) of the component
 - [ ] have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
-- [ ] pass the `className` prop to the outermost `<div>` (or other element) of the component
 
-<sup>*</sup>Non-essential “example” props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
+<sup>*</sup>“Example” props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
 
 
 
