@@ -58,7 +58,7 @@ Every component should:
 - [ ] use the `buildClassName` helper function to set the `className` of the outermost `<div>` (or other element) of the component
 - [ ] have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
 
-<sup>*</sup>Example props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
+<sup>*</sup> Example props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
 
 
 
@@ -125,6 +125,8 @@ ComponentName.defaultProps =
 export default ComponentName;
 ```
 
+Please keep the `propTypes` and `defaultProps` definitions in alphabetical order.
+
 ### ~The `<Css>` injector wrapper~ (Deprecated – use `buildClassName` helper function instead)
 
 ~(Almost) all Nessie components use the Css wrapper component to inject the `className` prop into their root element.~
@@ -160,7 +162,7 @@ Additional CSS classes for the component can be toggled using third argument of 
 
 - Adding `align: textAlign` to the `CssProps` object, the outermost `<div>` gets `class="default  align__left"` where `textAlign` is `'left'`.
 
-- If we set the `className` prop on our component then that value gets added to the end of the CSS string. For example, given the above examples and a `className` prop of `'myExtraClassName'` we get: `class="default  disabled  align__left  myExtraClassName"`.
+- If we set the `className` argument then that value gets added to the end of the CSS string. For example, given the above examples and a `className` prop of `'myExtraClassName'` we get: `class="default  disabled  align__left  myExtraClassName"`.
 
 ### Applying CSS classes to elements
 
