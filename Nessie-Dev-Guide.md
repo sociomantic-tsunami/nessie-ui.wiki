@@ -146,9 +146,14 @@ Please keep the `propTypes` and `defaultProps` definitions in alphabetical order
 ```
 ### `buildClassName` helper function
 
+The `buildClassName` helper function should be used to set the `className` of the outer div (or other element) of the component.
+
 ```
-buildClassName( className, cssMap, cssProps )
+<div className = { buildClassName( className, cssMap, cssProps ) } ...>
+    ...
+</div>
 ```
+
 
 #### `cssProps` object
 
@@ -237,6 +242,19 @@ It will _often_:
 ... more CSS blocks corresponding to cssProps classes ...
 
 ```
+
+### CSS variables
+
+CSS variables should be used instead of _magic numbers_. To make the most of CSS variables they can be combined with CSS `calc`, e.g:
+
+```
+border-radius:    calc( var( --switchHeight ) / 2 );
+```
+
+The CSS variable naming conventions are as follows:
+
+- `--camelCase` for regular variables (no underscore or hyphen)
+- `--UPPER_CASE` for global _constants_ (always underscore, never hyphen)
 
 ## Component tests
 
