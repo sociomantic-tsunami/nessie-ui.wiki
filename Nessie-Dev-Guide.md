@@ -265,7 +265,8 @@ Each component should implement unit tests in `src/ComponentName/tests.jsx`.
 We use Enzyme to implement our component tests.
 
 #### Always:
-- use `describe()` to group tests
+- use `describe()` blocks to group tests
+- write `it()` blocks that read as real English sentences that start with `it...`
 - use Enzyme ShallowWrapper (`shallow()`) 
 - wherever possible `find()` nodes by matching components (`find( Component )` or `find( { prop: 'value' } )`) 
 - if it’s necessary to find a node by CSS class, use the class returned by cssMap: `` find( `.${cssMap.whatever}` ) ``
