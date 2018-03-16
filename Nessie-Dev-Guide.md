@@ -6,14 +6,14 @@ This guide to creating Nessie components is work in progress, feel free to contr
 
 ### What is a Nessie component?
 
-- Nessie components are React components. They are:
-  - Purely presentational
-  - (Almost) always stateless
-- They use modular/namespaced CSS
+Nessie components are React components. They are:
+- ✅ Purely presentational
+- ✅ (Almost) always stateless
+- ✅ They use modular/namespaced CSS
 
 ### What is a nessie component _not_?
 
-- Nessie components by themselves are not interactive
+Nessie components by themselves are not interactive
 
 ### `nessie-ui != loch-ness`
 
@@ -185,8 +185,8 @@ To apply a class `.myClassName` from `'./componentName.css'` to an element _insi
 Where possible all styling should be achieved via CSS (eg: `:hover` styles), rather than JS.
 
 The CSS file should (almost) _always_:
-- [ ] import `proto/base.css` to set our common CSS properties
-- [ ] contain a `.default` class
+- ✅ import `proto/base.css` to set our common CSS properties
+- ✅ contain a `.default` class
 
 It will _often_:
 - import `proto/definitions/_colors.css` or `proto/definitions/_fonts.css`, where necessary
@@ -265,17 +265,17 @@ Each component should implement unit tests in `src/ComponentName/tests.jsx`.
 We use Enzyme to implement our component tests.
 
 #### Always:
-- use `describe()` blocks to group tests
-- write `it()` blocks that read as real English sentences that start with `it...`
-- use Enzyme ShallowWrapper (`shallow()`) 
-- wherever possible `find()` nodes by matching components (`find( Component )` or `find( { prop: 'value' } )`) 
-- if it’s necessary to find a node by CSS class, use the class returned by cssMap: `` find( `.${cssMap.whatever}` ) ``
+- ✅ use `describe()` blocks to group tests
+- ✅ write `it()` blocks that read as real English sentences that start with `it...`
+- ✅ use Enzyme ShallowWrapper (`shallow()`) 
+- ✅ wherever possible `find()` nodes by matching components (`find( Component )` or `find( { prop: 'value' } )`) 
+- ✅ if it’s necessary to find a node by CSS class, use the class returned by cssMap: `` find( `.${cssMap.whatever}` ) ``
 
 #### Never:
 
-- use Enzyme ReactWrapper (`mount()`)
-- use `dive()`
-- find nodes using hard-coded CSS class strings
+- ❌ use Enzyme ReactWrapper (`mount()`)
+- ❌ use `dive()`
+- ❌ find nodes using hard-coded CSS class strings
 
 
 ### ShallowWrapper Gotchas (and solutions)
