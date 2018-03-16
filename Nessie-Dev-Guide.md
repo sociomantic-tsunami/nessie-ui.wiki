@@ -42,21 +42,21 @@ On macOS, sometimes visual tests start failing to due Canary instances hanging a
 
 Each component lives inside a folder with that component’s name in PascalCase inside `/src`. Each component should have the following files:
 
-- [ ] `ComponentName/index.jsx` which renders the full component (note `ComponentName` initial capital)
-- [ ] `ComponentName/componentName.css` which contains the CSS for the component (note `componentName` initial lowercase)
-- [ ] `ComponentName/README.md` with component description in Markdown format
-- [ ] `ComponentName/tests.jsx` with component tests (we use [Enzyme](https://github.com/airbnb/enzyme); note `.jsx` file extension)
-- [ ] `ComponentName/driver.js` with component [test drivers](https://github.com/sociomantic-tsunami/nessie/blob/master/src/Testing/ComponentDriver/README.md) (note `.js` extension)
+- ✅ `ComponentName/index.jsx` which renders the full component (note `ComponentName` initial capital)
+- ✅ `ComponentName/componentName.css` which contains the CSS for the component (note `componentName` initial lowercase)
+- ✅ `ComponentName/README.md` with component description in Markdown format
+- ✅ `ComponentName/tests.jsx` with component tests (we use [Enzyme](https://github.com/airbnb/enzyme); note `.jsx` file extension)
+- ✅ `ComponentName/driver.js` with component [test drivers](https://github.com/sociomantic-tsunami/nessie/blob/master/src/Testing/ComponentDriver/README.md) (note `.js` extension)
 
 Be sure to add your component to `src/index.js` when it’s ready to be exported in the Nessie dist bundle.
 
 ## Component structure
 
 Every component should:
-- [ ] have a `propTypes` object with __all props defined__ (_including_ our “standard” props: `children`, `className`, `cssMap`, etc.)
-- [ ] have a `defaultProps` object with default values defined for _all_ props<sup>*</sup>.
-- [ ] use the `buildClassName` helper function to set the `className` of the outermost `<div>` (or other element) of the component
-- [ ] have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
+- ✅ have a `propTypes` object with __all props defined__ (_including_ our “standard” props: `children`, `className`, `cssMap`, etc.)
+- ✅ have a `defaultProps` object with default values defined for _all_ props<sup>*</sup>.
+- ✅ use the `buildClassName` helper function to set the `className` of the outermost `<div>` (or other element) of the component
+- ✅ have `defaultProps.cssMap` defined by importing `./componentName.css` as an object
 
 <sup>*</sup> Example props should __not__ be defined in `defaultProps`. Props to be used as example data can be added to `src/defaults.json`. These will be used by LochNess for demo purposes.
 
